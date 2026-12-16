@@ -1,0 +1,13 @@
+{
+  "name": "realworld-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright API contract and data consistency tests for RealWorld Conduit",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
