@@ -33,7 +33,7 @@ npm run test:smoke
 | `npm run test:api` | API tests only, no browser required |
 | `npm run test:ui` | Desktop Chromium |
 | `npm run test:mobile` | Pixel 7 emulation in Chromium |
-| `npm run test:controlled` | Pagination with an intercepted article list |
+| `npm run test:mocked` | Pagination with an intercepted article list |
 | `npm run report` | Open the latest HTML report |
 | `npx playwright test --last-failed` | Reproduce failures from the previous run |
 

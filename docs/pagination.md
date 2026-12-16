@@ -4,7 +4,7 @@
 
 ## Reproduce
 
-1. Run `npm run test:controlled` and then `npm run report`.
+1. Run `npm run test:mocked` and then `npm run report`.
 2. Open the desktop test and inspect the attachment `pagination-requests.json`.
 3. Compare the offsets with the rendered titles for each navigation.
 

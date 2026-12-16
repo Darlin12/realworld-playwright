@@ -12,7 +12,8 @@
     "report": "playwright show-report",
     "test:readonly": "playwright test --grep-invert @write",
     "test:write": "playwright test --grep @write",
-    "test:controlled": "playwright test --grep @controlled"
+    "test:controlled": "npm run test:mocked --",
+    "test:mocked": "playwright test --grep @mocked"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"

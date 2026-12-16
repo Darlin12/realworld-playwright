@@ -2,7 +2,7 @@ const { test, expect } = require('../../fixtures/conduit');
 
 // The live seed fits on one page. Supply only the article list, leaving
 // the Angular router, pagination controls and rendering under test.
-test('@controlled readers can visit the last page and return without stale results', async ({ paginatedFeed, feed }, testInfo) => {
+test('Users can navigate between pages without displaying stale articles', { tag: '@mocked' }, async ({ paginatedFeed, feed }, testInfo) => {
   const { articles, pages } = paginatedFeed;
   const firstPage = articles.slice(0, 10).map(a => a.title);
   await feed.open();
