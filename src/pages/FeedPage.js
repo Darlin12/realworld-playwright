@@ -1,28 +1,37 @@
+const { ArticleListComponent } = require('../components/ArticleListComponent');
+
 class FeedPage {
   constructor(page) {
     this.page = page;
-    this.previews = page.locator('a[href^="/article/"]');
+    this.posts = new ArticleListComponent(page);
     this.tags = page.locator('.sidebar a[href^="/tag/"]');
     this.global = page.getByText('Global Feed', { exact: true });
-    this.empty = page.getByText('No articles are here... yet.', { exact: true });
-    this.titles = this.previews.getByRole('heading');
-    this.authors = page.locator('.article-preview a[href^="/profile/"]').filter({ hasText: /\S/ });
+  }
+
+  openTag(tag) { return this.page.goto('/tag/' + encodeURIComponent(tag)); }
+  showGlobalFeed() { return this.global.click(); }
+
+  async selectFirstTag() {
+    const link = this.tags.first();
+    const tag = (await link.innerText()).trim();
+    const response = await this.posts.selectFilter(link, 'tag', tag);
+    return { tag, response };
   }
 
   async open() {
     await this.page.goto('/');
-    await this.previews.first().waitFor();
+    await this.posts.previews.first().waitFor();
   }
 
   async openFirstArticle() {
-    const link = this.previews.first();
+    const link = this.posts.previews.first();
     const title = await link.getByRole('heading').innerText();
     await link.click();
     return title;
   }
 
   async openFirstAuthor() {
-    const author = this.authors.first();
+    const author = this.posts.authors.first();
     const username = await author.innerText();
     await author.click();
     return username;

@@ -1,17 +1,17 @@
 const { test, expect } = require('../../fixtures/conduit');
 
-test('@smoke feed title matches article and guest can reach sign-in', async ({ page, feed, article }) => {
+test('@smoke feed title matches article and guest can reach sign-in', async ({ page, feed, article, login }) => {
   await feed.open();
   const title = await feed.openFirstArticle();
   await expect(article.title).toHaveText(title);
-  await article.signIn.click();
+  await article.openLogin();
   await expect(page).toHaveURL(/\/login$/);
-  await expect(page.getByPlaceholder('Email')).toBeEditable();
+  await expect(login.email).toBeEditable();
 });
 
-test('comment text matches the article comments response', async ({ page, feed, article }) => {
+test('comment text matches the article comments response', async ({ feed, article }) => {
   await feed.open();
-  const comments = page.waitForResponse(r => r.url().endsWith('/comments'));
+  const comments = article.waitForComments();
   await feed.openFirstArticle();
   const response = await comments;
   expect(response.status()).toBe(200);

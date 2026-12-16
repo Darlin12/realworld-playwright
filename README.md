@@ -49,7 +49,20 @@ To watch the writer journey, run `npx playwright test writer.spec.js --project=c
 | [Discovery](tests/ui/discovery.spec.js) and [profiles](tests/ui/profile.spec.js) | Tag results diverging from the API, empty states trapping readers and favorites leaking into authored posts |
 | [Reading](tests/ui/reading.spec.js) | Wrong article destination, broken sign-in links and missing or duplicated comments |
 
-The [fixtures](fixtures/conduit.js) expose page objects and a test-scoped [API client](src/api/ConduitClient.js). [Data builders](src/data/builders.js) create new identities and articles per test. Browser tests wait for matching network responses or visible state. Only the pagination spec substitutes article data. It still loads the live frontend.
+### Page Object Model
+
+The [Playwright fixtures](fixtures/conduit.js) create only the objects each test requests. Each browser test receives a fresh page and browser context. The specs describe the journey and assert the outcome. The [page objects](src/pages) own selectors, user actions and the response waits tied to those actions.
+
+| Fixture | Responsibility |
+| --- | --- |
+| [login](src/pages/LoginPage.js), [register](src/pages/RegisterPage.js) | Form input, switching between forms and signing up |
+| [navbar](src/components/NavbarComponent.js), [settings](src/pages/SettingsPage.js) | Shared navigation, signed-in controls and logout |
+| [feed](src/pages/FeedPage.js), [profile](src/pages/ProfilePage.js) | Tag selection, profile tabs and the shared [article list](src/components/ArticleListComponent.js) |
+| [editor](src/pages/EditorPage.js), [article](src/pages/ArticlePage.js) | Drafts, publishing, Markdown, revisions, comments and deletion |
+
+For example, the [discovery spec](tests/ui/discovery.spec.js) calls `feed.selectFirstTag()`. The page object reads the selected tag and the list component starts listening for the matching GET before clicking. The spec compares the API response with the page URL and every rendered title.
+
+The [pagination fixture](fixtures/paginatedFeed.js) supplies a longer feed for one scenario. The [post tracking fixture](fixtures/trackPost.js) uses the browser session to verify deletion and clean up any tracked post left behind after a failure. Standalone API tests use a separate [API client](src/api/ConduitClient.js). [Data builders](src/data/builders.js) create new identities and articles per test.
 
 The demo used for exploration had four articles, one page and session isolation. The live tests expect at least two seeded posts, an author and a populated tag. Assertions use the selected article or matching API response instead of a fixed username, title or count.
 

@@ -1,34 +1,29 @@
 const { test, expect } = require('../../fixtures/conduit');
 
-test('author profile shows the selected writer and their articles', async ({ feed, page }) => {
+test('author profile shows the selected writer and their articles', async ({ feed, profile }) => {
   await feed.open();
   const author = await feed.openFirstAuthor();
-  await expect(page.getByRole('heading', { name: author, exact: true })).toBeVisible();
-  await expect(feed.previews.first()).toBeVisible();
-  await expect(feed.authors.first()).toHaveText(author);
+  await expect(profile.heading).toHaveText(author);
+  await expect(profile.posts.previews.first()).toBeVisible();
+  await expect(profile.posts.authors.first()).toHaveText(author);
 });
 
-test('a profile separates favorited articles from the author’s own posts', async ({ feed, page }) => {
+test('a profile separates favorited articles from the author’s own posts', async ({ feed, profile }) => {
   await feed.open();
   const author = await feed.openFirstAuthor();
-  await expect(page.getByRole('heading', { name: author, exact: true })).toBeVisible();
-  await expect(feed.titles.first()).toBeVisible();
-  const original = await feed.titles.allTextContents();
+  await expect(profile.heading).toHaveText(author);
+  await expect(profile.posts.titles.first()).toBeVisible();
+  const original = await profile.posts.titles.allTextContents();
 
-  const favorites = page.waitForResponse(response => {
-    const url = new URL(response.url());
-    return url.pathname.endsWith('/articles') && url.searchParams.get('favorited') === author;
-  });
-  await page.getByText('Favorited Posts', { exact: true }).click();
-  const response = await favorites;
+  const response = await profile.showFavorites(author);
   expect(response.status()).toBe(200);
   const { articles } = await response.json();
   if (articles.length) {
-    await expect(feed.titles).toHaveText(articles.map(item => item.title));
+    await expect(profile.posts.titles).toHaveText(articles.map(item => item.title));
   } else {
-    await expect(feed.empty).toBeVisible();
-    await expect(feed.previews).toHaveCount(0);
+    await expect(profile.posts.empty).toBeVisible();
+    await expect(profile.posts.previews).toHaveCount(0);
   }
-  await page.getByText('My Posts', { exact: true }).click();
-  await expect(feed.titles).toHaveText(original);
+  await profile.showMyPosts();
+  await expect(profile.posts.titles).toHaveText(original);
 });
