@@ -2,9 +2,13 @@
   "name": "realworld-playwright",
   "version": "1.0.0",
   "private": true,
-  "description": "Playwright API contract and data consistency tests for RealWorld Conduit",
+  "description": "Conduit publishing lifecycle, API contracts and reader journeys",
   "scripts": {
     "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:mobile": "playwright test --project=mobile",
+    "test:smoke": "playwright test --grep @smoke",
     "report": "playwright show-report"
   },
   "devDependencies": {
