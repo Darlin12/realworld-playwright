@@ -27,3 +27,16 @@ test('author filter excludes posts by other writers', async ({ api, first }) => 
   expect(articles.map(a => a.slug)).toContain(first.slug);
   for (const article of articles) expect(article.author.username).toBe(author);
 });
+
+test('offset beyond the last result preserves the total count', async ({ api }) => {
+  const { articlesCount } = await api.articles({ limit: 1 });
+  expect(articlesCount).toBeGreaterThan(0);
+  const end = await api.articles({ offset: articlesCount, limit: 1 });
+  expect(end).toMatchObject({ articles: [], articlesCount });
+});
+
+test('an unused tag has no matches, even when the global feed has posts', async ({ api, first }) => {
+  const tag = 'absent-' + first.slug;
+  expect(first.tagList).not.toContain(tag);
+  expect(await api.articles({ tag })).toMatchObject({ articlesCount: 0, articles: [] });
+});

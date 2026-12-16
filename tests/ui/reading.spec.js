@@ -17,5 +17,8 @@ test('comment text matches the article comments response', async ({ page, feed, 
   expect(response.status()).toBe(200);
   const { comments: data } = await response.json();
   await expect(article.comments).toHaveCount(data.length);
-  for (const { body } of data) await expect(article.comments.filter({ hasText: body }).first()).toBeVisible();
+  // Compare the entire collection, including repeated text, without assuming display order.
+  const normalize = text => text.trim().replace(/\s+/g, ' ');
+  const rendered = await article.comments.allTextContents();
+  expect(rendered.map(normalize).sort()).toEqual(data.map(c => normalize(c.body)).sort());
 });

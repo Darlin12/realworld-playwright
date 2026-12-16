@@ -2,6 +2,10 @@ class FeedPage {
   constructor(page) {
     this.page = page;
     this.previews = page.locator('a[href^="/article/"]');
+    this.tags = page.locator('.sidebar a[href^="/tag/"]');
+    this.global = page.getByText('Global Feed', { exact: true });
+    this.empty = page.getByText('No articles are here... yet.', { exact: true });
+    this.titles = this.previews.getByRole('heading');
     this.authors = page.locator('.article-preview a[href^="/profile/"]').filter({ hasText: /\S/ });
   }
 

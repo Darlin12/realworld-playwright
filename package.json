@@ -9,7 +9,10 @@
     "test:ui": "playwright test --project=chromium",
     "test:mobile": "playwright test --project=mobile",
     "test:smoke": "playwright test --grep @smoke",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "test:readonly": "playwright test --grep-invert @write",
+    "test:write": "playwright test --grep @write",
+    "test:controlled": "playwright test --grep @controlled"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0"
