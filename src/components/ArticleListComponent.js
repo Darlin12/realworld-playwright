@@ -7,7 +7,7 @@ class ArticleListComponent {
     this.empty = page.getByText('No articles are here... yet.', { exact: true });
     this.pagination = page.locator('.pagination');
   }
-
+  
   goToPage(number) {
     return this.pagination.getByRole('button', { name: String(number), exact: true }).click();
   }
